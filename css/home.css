@@ -215,7 +215,7 @@
 /* ---------- contact footer ---------- */
 .contact {
   display: grid;
-  grid-template-columns: 20.4rem 15rem 12.2rem 1fr;
+  grid-template-columns: 17rem 14.5rem 10rem 9rem 1fr;
   align-items: center;
   padding: 1.75rem var(--gutter);
 }
