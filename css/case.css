@@ -474,3 +474,20 @@
   .case-pager .next { grid-column: 3; }
   .case-pager a, .case-pager small { font-size: .7rem; }
 }
+
+/* ---------- UX pass: readable type + 44px touch targets on phones ---------- */
+@media (max-width: 767px) {
+  .back-link, .case-hero .eyebrow, .meta dt { font-size: .78rem; }
+  .back-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .pre__cap, .pre__cap *, .reel figcaption b, .reel figcaption small,
+  .doc-card b, .doc-card small, .facts li, .facts small, .facts b,
+  .roles li, .sec__text--sm, .ig, .ig * { font-size: max(.78rem, 1em); }
+  .sec__text a, .ig a, .sec a.link-arrow { display: inline-flex; align-items: center; min-height: 44px; }
+  .case-pager a, .case-pager small { font-size: .78rem; }
+  .case-pager a { min-height: 44px; }
+  .case-pager .all { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; }
+}
+@media (max-width: 767px) {
+  .case .pre__cap b, .case .pre__cap small, .case .cap, .sections .cap { font-size: .78rem; }
+  .facts li b a { display: inline-flex; align-items: center; min-height: 44px; }
+}

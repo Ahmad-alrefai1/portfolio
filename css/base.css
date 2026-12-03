@@ -202,3 +202,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .link-arrow { font-size: .7rem; }
   .ph::after { font-size: .6rem; }
 }
+
+/* ---------- UX pass: readable type + 44px touch targets on phones ---------- */
+@media (max-width: 767px) {
+  html { font-size: 16px; }
+  body { font-size: 1rem; }
+  .site-nav { gap: .9rem; font-size: .78rem; }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .logo { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+  .btn, .btn--sm { min-height: 44px; height: auto; font-size: .78rem; }
+  .link-arrow { min-height: 44px; font-size: .78rem; }
+  .eyebrow { font-size: .78rem; }
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

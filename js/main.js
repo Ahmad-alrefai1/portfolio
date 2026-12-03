@@ -146,7 +146,7 @@ function setupPhotos() {
   track.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
   update();
 
-  section.querySelectorAll(".reel__btn").forEach((btn) =>
+  section.querySelectorAll(".reel__btn[data-dir]").forEach((btn) =>
     btn.addEventListener("click", () => { go(+btn.dataset.dir); pause(8000); })
   );
   track.addEventListener("keydown", (e) => {
@@ -193,9 +193,18 @@ function setupPhotos() {
   track.addEventListener("mouseleave", () => (hovering = false));
   track.addEventListener("touchstart", () => pause(7000), { passive: true });
   track.addEventListener("focusin", () => pause(10000));
-  if (!reduce) {
+  let paused = reduce;
+  const playBtn = section.querySelector(".reel__play");
+  const setPaused = (v) => {
+    paused = v;
+    playBtn.setAttribute("aria-pressed", v);
+    playBtn.setAttribute("aria-label", v ? "Play slideshow" : "Pause slideshow");
+  };
+  setPaused(paused);
+  playBtn.addEventListener("click", () => setPaused(!paused));
+  {
     setInterval(() => {
-      if (visible && !hovering && !document.hidden && !box.open && !album.open && Date.now() > holdUntil) go(1);
+      if (!paused && visible && !hovering && !document.hidden && !box.open && !album.open && Date.now() > holdUntil) go(1);
     }, 3200);
   }
 

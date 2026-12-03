@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css?v=20261007d">
-  <link rel="stylesheet" href="css/home.css?v=20261203b">
+  <link rel="stylesheet" href="css/base.css?v=20261203c">
+  <link rel="stylesheet" href="css/home.css?v=20261203c">
 </head>
 <body>
   <header class="site-header">
@@ -36,8 +36,8 @@
         <p class="hero__lead">I develop ideas and turn them into visual content through storytelling, design and video production.</p>
         <a class="btn btn--accent hero__cta" href="#work">View selected work <svg class="icon"><use href="assets/icons.svg#arrow-right"/></svg></a>
         <div class="hero__social">
-          <!-- TODO: add LinkedIn profile URL -->
-          <a href="#" aria-label="LinkedIn"><svg class="icon"><use href="assets/icons.svg#linkedin"/></svg></a>
+          <!-- TODO: add LinkedIn profile URL, then restore the LinkedIn icon link here -->
+          <a href="https://www.instagram.com/ahmedalrefai.qa/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="assets/icons.svg#instagram"/></svg></a>
         </div>
       </div>
 
@@ -56,7 +56,6 @@
           <p class="section-num">01</p>
           <h2 class="section-title">Selected work</h2>
         </div>
-        <a class="link-arrow" href="#work">View all projects <svg class="icon"><use href="assets/icons.svg#arrow-right"/></svg></a>
       </div>
 
       <div class="work__grid">
@@ -119,7 +118,7 @@
       <p class="photos__lead">Street, skyline and everyday moments across Doha and Lusail.</p>
 
       <div class="reel" aria-roledescription="carousel" aria-label="Qatar photography">
-        <div class="reel__track" tabindex="0">
+        <div class="reel__track" tabindex="0" aria-label="Photo strip — use arrow keys to browse">
           <figure class="slide" data-cat="city">
             <div class="slide__top"><span>City</span><span>01</span></div>
             <a href="assets/img/photography/qa-01.webp" data-caption="Katara Towers by night, Lusail"><img src="assets/img/photography/qa-01-sm.webp" width="450" height="800" alt="Katara Towers by night, Lusail" loading="lazy" decoding="async" draggable="false"></a>
@@ -286,6 +285,7 @@
       <div class="reel__foot">
         <div class="reel__nav">
           <button class="reel__btn" type="button" data-dir="-1" aria-label="Previous photos"><svg class="icon"><use href="assets/icons.svg#arrow-left"/></svg></button>
+          <button class="reel__btn reel__play" type="button" aria-label="Pause slideshow" aria-pressed="false"><span class="reel__ico-pause" aria-hidden="true">❚❚</span><span class="reel__ico-play" aria-hidden="true">▶</span></button>
           <span class="reel__count"><b>01</b> / 32</span>
           <button class="reel__btn" type="button" data-dir="1" aria-label="Next photos"><svg class="icon"><use href="assets/icons.svg#arrow-right"/></svg></button>
           <span class="reel__bar" aria-hidden="true"><i></i></span>
@@ -304,7 +304,7 @@
         <p class="eyebrow">About me</p>
         <h2 class="about__title">Turning ideas<br>into <span class="accent">visual</span> stories.</h2>
         <p class="about__bio">Animation &amp; Multimedia graduate with a passion for storytelling, video production and visual design. I enjoy taking on creative challenges and building content that connects.</p>
-        <a class="btn btn--accent btn--sm" href="#about">More about me <svg class="icon"><use href="assets/icons.svg#arrow-right"/></svg></a>
+        <a class="btn btn--accent btn--sm" href="assets/docs/ahmad-alrefai-cv-20261007.pdf" target="_blank" rel="noopener">Download my CV <svg class="icon"><use href="assets/icons.svg#arrow-right"/></svg></a>
       </div>
 
       <ul class="services" id="services">
@@ -336,6 +336,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=20261203b" defer></script>
+  <script src="js/main.js?v=20261203c" defer></script>
 </body>
 </html>
