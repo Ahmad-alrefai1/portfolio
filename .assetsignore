@@ -1,0 +1,6 @@
+.git
+.assetsignore
+wrangler.jsonc
+tools
+deploy
+__pycache__
