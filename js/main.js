@@ -74,6 +74,81 @@ function setupGalleries() {
   });
 }
 
+
+// Photography: category filters + full-screen viewer with arrows, keys and swipe.
+function setupPhotos() {
+  const grid = document.querySelector(".photos__grid");
+  if (!grid) return;
+  const figures = [...grid.querySelectorAll(".photo")];
+  const chips = [...document.querySelectorAll(".photos__filters .chip")];
+
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => {
+        c.classList.toggle("is-active", c === chip);
+        c.setAttribute("aria-pressed", c === chip);
+      });
+      figures.forEach((fig) => (fig.hidden = f !== "all" && fig.dataset.cat !== f));
+    })
+  );
+
+  const box = document.createElement("dialog");
+  box.className = "lightbox";
+  box.setAttribute("aria-label", "Photo viewer");
+  box.innerHTML = `
+    <div class="lightbox__bar"><span class="lightbox__count"></span>
+      <button class="lightbox__btn lightbox__close" type="button" aria-label="Close">×</button></div>
+    <div class="lightbox__stage">
+      <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous photo">‹</button>
+      <img alt="">
+      <button class="lightbox__btn lightbox__next" type="button" aria-label="Next photo">›</button>
+    </div>
+    <p class="lightbox__caption"></p>`;
+  document.body.append(box);
+  const img = box.querySelector("img");
+  let list = [], i = 0;
+
+  const show = (n) => {
+    i = (n + list.length) % list.length;
+    const a = list[i];
+    img.src = a.href;
+    img.alt = a.dataset.caption || "";
+    box.querySelector(".lightbox__caption").textContent = a.dataset.caption || "";
+    box.querySelector(".lightbox__count").textContent = `${i + 1} / ${list.length}`;
+    // warm up the next image so arrows feel instant
+    new Image().src = list[(i + 1) % list.length].href;
+  };
+
+  grid.addEventListener("click", (e) => {
+    const a = e.target.closest(".photo a");
+    if (!a) return;
+    e.preventDefault();
+    list = figures.filter((f) => !f.hidden).map((f) => f.querySelector("a"));
+    show(list.indexOf(a));
+    box.showModal();
+  });
+
+  box.querySelector(".lightbox__prev").addEventListener("click", () => show(i - 1));
+  box.querySelector(".lightbox__next").addEventListener("click", () => show(i + 1));
+  box.querySelector(".lightbox__close").addEventListener("click", () => box.close());
+  box.addEventListener("click", (e) => (e.target === box || e.target.classList.contains("lightbox__stage")) && box.close());
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") show(i + 1);
+    if (e.key === "ArrowLeft") show(i - 1);
+  });
+
+  let x0 = null;
+  box.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+  box.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    x0 = null;
+  });
+}
+
 loadPlaceholders();
 trackSideNav();
 setupGalleries();
+setupPhotos();
