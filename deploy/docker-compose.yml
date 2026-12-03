@@ -1,0 +1,19 @@
+# Ahmad Alrefai portfolio — static site served by nginx.
+# Lives on the fridayshop server at ~/docker/refai-site/ next to ./site
+# (the built site) and is published as refai.fridayshop.space through the
+# existing cloudflared tunnel, which forwards to 127.0.0.1:8098.
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: refai-site
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8098:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
